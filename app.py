@@ -22,6 +22,7 @@ st.markdown('''<style>
 .input-guide .info-icon {display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border:1.5px solid currentColor;border-radius:50%;font-size:12px;font-family:serif;flex-shrink:0;}
 .input-guide ul {margin:0;padding-left:18px;font-size:13px;line-height:1.65;word-break:keep-all;}
 .input-guide li {margin:5px 0;}
+.guide-tip {border-top:1px solid #cddfc8;margin-top:12px;padding-top:12px;font-size:13px;line-height:1.6;word-break:keep-all;} .guide-tip strong {display:block;margin-bottom:4px;color:#245339;}
 .st-key-inputs,.st-key-output {background:white;border-radius:20px;}
 @media(max-width:640px){.hero{padding:24px}.hero h1{font-size:28px}.block-container{padding-top:2rem}.result .value{font-size:44px}}
 </style>''', unsafe_allow_html=True)
@@ -65,7 +66,7 @@ with left:
 <li>비가 오지 않는 조건은 강수량을 <strong>0mm</strong>로 입력하세요.</li>
 <li>기온·강수량·풍속은 예측하려는 날의 조건을 입력하세요.</li>
 <li>값을 변경했다면 예측 버튼을 다시 눌러 주세요.</li>
-</ul></aside>''', unsafe_allow_html=True)
+</ul><div class="guide-tip"><strong>이렇게 사용해 보세요</strong>요일이나 강수량 중 하나만 바꿔 다시 예측해 보세요.<br>나머지 조건을 같게 두면 결과를 비교하기 쉽습니다.</div></aside>''', unsafe_allow_html=True)
         if clicked:
             prediction = bundle['model'].predict(pd.DataFrame([row], columns=bundle['features']))[0]
             st.session_state['prediction'] = {'row': row.copy(), 'value': str(prediction)}
