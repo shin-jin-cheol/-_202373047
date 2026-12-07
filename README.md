@@ -82,7 +82,7 @@ random_state=42, 훈련 450행 / 테스트 150행. 수치는 results/train_log.t
 ## 6. 한계
 
 - 가상데이터로 학습했으며, 실제 서울시 대여량이나 재고와 다를 수 있습니다.
-- 날짜별 특성, 계절, 대여소별 특성을 모두 반영하지 못하며, 학습 범위 밖 입력은 신뢰하기 어렵습니다.
+- 날짜별 특성, 계절, 대여소별 특성을 모두 반영하지 못하며, 학습 범위 밖 입력은 신뢰하기 어렵다.
 
 앱과 위 안내문은 같다. 임의 행 분할 평가는 새로운 계절·새 대여소에 대한 성능을 입증하지 않는다. 연락처·대여건수·식별자 정보는 예측에 쓰지 않는다.
 
@@ -104,4 +104,3 @@ random_state=42, 훈련 450행 / 테스트 150행. 수치는 results/train_log.t
 - [scikit-learn 데이터 유출과 Pipeline](https://scikit-learn.org/stable/common_pitfalls)
 - [Streamlit AppTest](https://docs.streamlit.io/develop/api-reference/app-testing)
 
-자동 점검 PASS는 학생의 이해·성찰이나 공개 배포 완료를 보증하지 않는다.
