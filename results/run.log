@@ -1,7 +1,52 @@
-COMMAND: python -X utf8 code/ch14_ui_verify.py
-PASS prediction, invalid inputs, range warning, stale-result reset
-PASS equal stable card heights before/after prediction: [720, 720] [720, 720]
-PASS desktop/mobile render; app.png refreshed
-2026-12-07 18:39:40.279 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+COMMAND: C:\Users\sjc50\AppData\Local\Programs\Python\Python312\python.exe -X utf8 clean.py
+가상 데이터 B; 정제 후 행 수: 600
+{'column': '전체', 'rows': 18, 'action': '완전히 같은 행 제거', 'reason': '같은 관측이 훈련과 테스트에 중복 배치되는 것을 방지'}
+{'column': '요일', 'rows': 150, 'action': '한 글자 한국어 요일로 통일', 'reason': '같은 요일을 다른 범주로 학습하지 않기 위해'}
+{'column': '기온', 'rows': 55, 'action': '도 단위 문자 제거 후 숫자로 변환', 'reason': '문자와 숫자의 혼용 해소'}
+{'column': '기온', 'rows': 6, 'action': '수업용 허용 범위 -40~50 밖 값을 결측으로 전환', 'reason': '잘못된 값을 정상 기온으로 학습하지 않음'}
+{'column': '거치대수', 'rows': 5, 'action': '0 이하 값을 결측으로 전환', 'reason': '실제 수를 추측해서 절댓값으로 고치지 않음'}
+{'column': '강수량', 'rows': 34, 'action': '결측 유지, train.py에서 훈련 중앙값으로 대체', 'reason': '누락을 비가 안 온 날로 단정하지 않음'}
+{'column': '담당자연락처', 'rows': 600, 'action': '열 제거', 'reason': '예측에 불필요한 연락처 형식 정보 제외'}
+{'column': '대여건수', 'rows': 600, 'action': '열 제거', 'reason': '예측 시 알 수 없는 정답 유출 변수 제외'}
+{'column': '날짜·대여소번호', 'rows': 600, 'action': '입력 명세에 없는 두 열 제외', 'reason': '날짜와 식별자에 대한 단순 암기 방지'}
+결측값 통계 학습은 아직 수행하지 않았습니다.
+
+exit_code=0
+COMMAND: C:\Users\sjc50\AppData\Local\Programs\Python\Python312\python.exe -X utf8 train.py
+가상 데이터 B; seed= 42 ; Python= 3.12.9 ; sklearn= 1.9.1
+훈련: 450 테스트: 150
+결측 대체·표준화·인코딩은 각 훈련 fold에만 fit합니다.
+     모델   훈련 정확도  교차검증 정확도  테스트 정확도
+    기준선 0.686667  0.686667 0.686667
+로지스틱 회귀 0.742222  0.726667 0.746667
+은닉층 MLP 0.928889  0.795556 0.840000
+선택: 은닉층 MLP (훈련 내부 5-fold 교차검증 기준)
+혼동행렬: 행=실제, 열=예측; 순서= ['적음', '많음']
+[[93 10]
+ [14 33]]
+오분류 수: 24
+요일 대여소유형  거치대수   기온  강수량  풍속 실제 예측
+ 수   주거지  10.0 20.3  0.0 2.1 많음 적음
+ 토   주거지  12.0 23.3  0.0 3.1 적음 많음
+ 토    공원   8.0 27.4 21.1 4.2 많음 적음
+C:\Users\sjc50\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:606: ConvergenceWarning: lbfgs failed to converge after 1500 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1500).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result("lbfgs", opt_res, self.max_iter)
+
+exit_code=0
+COMMAND: C:\Users\sjc50\AppData\Local\Programs\Python\Python312\python.exe -X utf8 check.py check_final.txt
+PASS 1 README
+PASS 2 데이터 100행 이상
+PASS 3 코드 문법
+PASS 4 실행 증거·소스 해시
+PASS 5 틀린 사례
+PASS 6 비밀키
+PASS 7 개인정보
+PASS 8 AI 기록
+FAIL 0개
 
 exit_code=0
