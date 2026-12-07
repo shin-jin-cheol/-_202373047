@@ -22,7 +22,7 @@ st.markdown('''<style>
 </style>''', unsafe_allow_html=True)
 st.markdown('''<div class="hero"><div class="eyebrow">BIKE DAY · 따릉이 하루 예측</div>
 <h1>오늘의 조건으로,<br>대여 수준을 알아보세요.</h1>
-<p>요일과 날씨를 넣으면 대여 수준을 예측해요.<br>수업용 가상 데이터로 만든 학습 프로젝트입니다.</p></div>''', unsafe_allow_html=True)
+<p>요일과 날씨를 넣으면 대여 수준을 예측해요.</p></div>''', unsafe_allow_html=True)
 path = ROOT / 'results/model.joblib'
 if not path.exists():
     st.error('학습 모델이 없습니다. 먼저 clean.py와 train.py를 실행하세요.')
