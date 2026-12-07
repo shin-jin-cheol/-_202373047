@@ -1,0 +1,23 @@
+가상 데이터 B; seed= 42 ; Python= 3.12.9 ; sklearn= 1.9.1
+훈련: 450 테스트: 150
+결측 대체·표준화·인코딩은 각 훈련 fold에만 fit합니다.
+C:\Users\sjc50\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\neural_network\_multilayer_perceptron.py:606: ConvergenceWarning: lbfgs failed to converge after 1500 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=1500).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+  self.n_iter_ = _check_optimize_result("lbfgs", opt_res, self.max_iter)
+     모델   훈련 정확도  교차검증 정확도  테스트 정확도
+    기준선 0.686667  0.686667 0.686667
+로지스틱 회귀 0.742222  0.726667 0.746667
+은닉층 MLP 0.928889  0.795556 0.840000
+선택: 은닉층 MLP (훈련 내부 5-fold 교차검증 기준)
+혼동행렬: 행=실제, 열=예측; 순서= ['적음', '많음']
+[[93 10]
+ [14 33]]
+오분류 수: 24
+요일 대여소유형  거치대수   기온  강수량  풍속 실제 예측
+ 수   주거지  10.0 20.3  0.0 2.1 많음 적음
+ 토   주거지  12.0 23.3  0.0 3.1 적음 많음
+ 토    공원   8.0 27.4 21.1 4.2 많음 적음

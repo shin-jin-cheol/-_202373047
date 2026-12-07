@@ -1,0 +1,9 @@
+PASS 1 README
+PASS 2 데이터 100행 이상
+PASS 3 코드 문법
+PASS 4 실행 증거·소스 해시
+PASS 5 틀린 사례
+PASS 6 비밀키
+PASS 7 개인정보
+PASS 8 AI 기록
+FAIL 0개
