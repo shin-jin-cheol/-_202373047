@@ -17,6 +17,11 @@ st.markdown('''<style>
 .result .value {font-size:56px;font-weight:800;color:#19573a;line-height:1.5;}
 .result .note {color:#436350;font-size:14px;}
 .empty {height:200px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;border:1px dashed #b9cabc;border-radius:20px;padding:35px 20px;text-align:center;color:#536b5d;margin:12px 0;}
+.input-guide {background:#edf5e9;border:1px solid #d9e8d4;border-radius:14px;padding:16px 18px;margin-top:8px;color:#365441;}
+.input-guide h4 {display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;margin:0 0 10px;padding:0;color:#245339;}
+.input-guide .info-icon {display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border:1.5px solid currentColor;border-radius:50%;font-size:12px;font-family:serif;flex-shrink:0;}
+.input-guide ul {margin:0;padding-left:18px;font-size:13px;line-height:1.65;word-break:keep-all;}
+.input-guide li {margin:5px 0;}
 .st-key-inputs,.st-key-output {background:white;border-radius:20px;}
 @media(max-width:640px){.hero{padding:24px}.hero h1{font-size:28px}.block-container{padding-top:2rem}.result .value{font-size:44px}}
 </style>''', unsafe_allow_html=True)
@@ -53,6 +58,14 @@ with left:
             st.warning('훈련 범위 밖 입력입니다. 예측 신뢰가 낮습니다. 훈련 범위: ' + ', '.join(outside))
         clicked = st.button('대여 수준 예측', type='primary', disabled=invalid, width='stretch')
 
+        st.markdown('''<aside class="input-guide" aria-label="입력 가이드">
+<h4><span class="info-icon" aria-hidden="true">i</span>입력 가이드</h4>
+<ul>
+<li>거치대 수는 대여소에 설치된 전체 거치대 개수입니다.</li>
+<li>비가 오지 않는 조건은 강수량을 <strong>0mm</strong>로 입력하세요.</li>
+<li>기온·강수량·풍속은 예측하려는 날의 조건을 입력하세요.</li>
+<li>값을 변경했다면 예측 버튼을 다시 눌러 주세요.</li>
+</ul></aside>''', unsafe_allow_html=True)
         if clicked:
             prediction = bundle['model'].predict(pd.DataFrame([row], columns=bundle['features']))[0]
             st.session_state['prediction'] = {'row': row.copy(), 'value': str(prediction)}
