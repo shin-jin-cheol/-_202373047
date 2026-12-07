@@ -12,15 +12,15 @@ st.markdown('''<style>
 .hero h1 {word-break:keep-all;color:#fff;font-size:36px;line-height:1.3;padding:12px 0;letter-spacing:-1.2px;}
 .hero p {color:#dbebe1;margin:0;line-height:1.7;}
 .step {font-size:12px;letter-spacing:1px;font-weight:700;color:#24744c;margin-bottom:4px;}
-.result {border-radius:20px;background:#eaf5e8;padding:28px;text-align:center;margin:12px 0;}
+.result {height:200px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;border-radius:20px;background:#eaf5e8;padding:28px;text-align:center;margin:12px 0;}
 .result .label {color:#436350;font-size:14px;}
 .result .value {font-size:56px;font-weight:800;color:#19573a;line-height:1.5;}
 .result .note {color:#436350;font-size:14px;}
-.empty {border:1px dashed #b9cabc;border-radius:20px;padding:35px 20px;text-align:center;color:#536b5d;margin:12px 0;}
+.empty {height:200px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;border:1px dashed #b9cabc;border-radius:20px;padding:35px 20px;text-align:center;color:#536b5d;margin:12px 0;}
 .st-key-inputs,.st-key-output {background:white;border-radius:20px;}
 @media(max-width:640px){.hero{padding:24px}.hero h1{font-size:28px}.block-container{padding-top:2rem}.result .value{font-size:44px}}
 </style>''', unsafe_allow_html=True)
-st.markdown('''<div class="hero"><div class="eyebrow">BIKE DAY · 따릉이 하루 예측</div>
+st.markdown('''<div class="hero"><div class="eyebrow">seoulbikerentprediction 서울 따릉이 대여 예측</div>
 <h1>오늘의 조건으로,<br>대여 수준을 알아보세요.</h1>
 <p>요일과 날씨를 넣으면 대여 수준을 예측해요.</p></div>''', unsafe_allow_html=True)
 path = ROOT / 'results/model.joblib'
@@ -31,7 +31,7 @@ if not path.exists():
 bundle = joblib.load(path)
 left, right = st.columns([1.25, 1], gap='large')
 with left:
-    with st.container(border=True, key='inputs'):
+    with st.container(border=True, height=720, key='inputs'):
         st.markdown('<div class="step">01 · INPUT</div>', unsafe_allow_html=True)
         st.subheader('어떤 하루인가요?')
         st.caption('대여소와 날씨 조건을 선택해 주세요.')
@@ -57,7 +57,7 @@ with left:
             prediction = bundle['model'].predict(pd.DataFrame([row], columns=bundle['features']))[0]
             st.session_state['prediction'] = {'row': row.copy(), 'value': str(prediction)}
 with right:
-    with st.container(border=True, key='output'):
+    with st.container(border=True, height=720, key='output'):
         st.markdown('<div class="step">02 · RESULT</div>', unsafe_allow_html=True)
         st.subheader('오늘의 예측')
         saved = st.session_state.get('prediction')

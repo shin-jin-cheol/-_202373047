@@ -1,6 +1,7 @@
 COMMAND: python -X utf8 code/ch14_ui_verify.py
 PASS prediction, invalid inputs, range warning, stale-result reset
+PASS equal stable card heights before/after prediction: [720, 720] [720, 720]
 PASS desktop/mobile render; app.png refreshed
-2026-12-07 18:03:49.746 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-07 18:26:11.443 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
 
 exit_code=0
